@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heist Hustle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f16">
+<meta name="description" content="Heist Hustle: a cartoon top-down heist game. Rob shops, pull big heists, outrun the cops.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Heist Hustle">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+  :root { --bg: #0d0f16; --panel: #161a26; --ink: #f2f4f8; --ink2: #aab0c0; --line: rgba(255,255,255,0.12); --green: #2bd47a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overscroll-behavior: none; touch-action: manipulation; -webkit-text-size-adjust: 100%;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body { position: fixed; inset: 0; }
+  #stage { position: absolute; inset: 0; }
+  /* the game area sits inside the safe area; the dark page color fills the notch and home-bar zones */
+  #box { position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    top: env(safe-area-inset-top); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); left: env(safe-area-inset-left);
+    display: flex; align-items: center; justify-content: center; }
+  #game { display: block; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; outline: none; background: #d6cfbf; }
+  #ov { position: absolute; inset: 0; display: none; background: rgba(13,15,22,0.95); z-index: 5; }
+  .scroll { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .panel { margin: auto; width: 100%; max-width: 480px; padding: 18px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.5px; }
+  h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+  p { margin: 8px 0 0; line-height: 1.4; }
+  .body { font-size: 16px; color: var(--ink2); }
+  .sub { font-size: 14px; color: var(--ink2); line-height: 1.35; }
+  .lead { font-size: 18px; font-weight: 600; }
+  .note { font-size: 14px; color: var(--ink); background: rgba(43,212,122,0.14); border: 1px solid rgba(43,212,122,0.35); border-radius: 10px; padding: 8px 10px; }
+  .ver { font-size: 11px; color: #6c7388; }
+  .strong { font-weight: 600; color: var(--ink); }
+  .top { margin-top: 16px; }
+  .howp { margin-top: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btns.tabs { margin-top: 10px; gap: 6px; }
+  .btn { font: inherit; font-size: 15px; font-weight: 600; min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; touch-action: manipulation; -webkit-appearance: none; appearance: none; }
+  .btn.primary { background: var(--green); color: #07281a; }
+  .btn.quiet { background: rgba(255,255,255,0.1); color: var(--ink); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:not(:disabled):active { transform: scale(0.97); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .grow { flex: 1; min-width: 0; }
+  .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.12); margin-top: 8px; overflow: hidden; }
+  .barfill { height: 100%; background: #4da3ff; }
+  textarea.code { width: 100%; min-height: 84px; margin-top: 8px; padding: 8px; font: 16px ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: #0d0f16; border: 1px solid var(--line); border-radius: 10px; resize: vertical;
+    -webkit-user-select: text; user-select: text; touch-action: manipulation; }
+  noscript { display: block; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="box"><canvas id="game" width="480" height="600" aria-label="Heist Hustle game"></canvas></div>
+  <div id="ov"></div>
+</div>
+<noscript>Heist Hustle needs JavaScript.</noscript>
+<script src="game.js"></script>
+</body>
+</html>
